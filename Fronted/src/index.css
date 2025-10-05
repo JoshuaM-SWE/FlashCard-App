@@ -1,0 +1,323 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Colors & Base Theme */
+:root {
+    --primary: #00fff5; /* bright cyan glow */
+    --secondary: #0b132b; /* deep blue background */
+    --accent: #1f4068;
+    --text: #e4f0fb;
+    --error: #ff4d4d;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(0, 255, 255, 0.2);
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top, #0b132b 20%, #060b1a 100%);
+    overflow-x: hidden;
+}
+
+/* ======================= */
+/*         NAV BAR         */
+/* ======================= */
+.Nav-Bar {
+    display: flex;
+    flex-wrap: wrap; /* ✅ allows wrapping on small screens */
+    justify-content: center;
+    gap: 20px;
+    padding: 15px 10px;
+    background: rgba(0, 255, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+    border-bottom: 1px solid var(--card-border);
+}
+.Nav-Bar h1 {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary), 0 0 20px #00ccff;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+.Nav-Bar h1:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 25px var(--primary);
+}
+
+/* ======================= */
+/*        PAGE TITLES      */
+/* ======================= */
+h2, h3 {
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 0 0 12px var(--primary);
+}
+
+/* ======================= */
+/*     STUDY FLASHCARDS    */
+/* ======================= */
+
+.Big-flashCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    padding: 0 10px;
+}
+.Big-flashCard button {
+    width: 900px;
+    max-width: 100%; /* ✅ makes it shrink on mobile */
+    height: 400px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    perspective: 1000px;
+}
+.Big-flashCard button:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+}
+.Big-flashCard h2 {
+    margin: 0;
+    transition: transform 0.6s;
+}
+
+/* Flip Animation */
+.Big-flashCard button.flip {
+    transform: rotateY(180deg);
+}
+
+/* Control Buttons */
+.mini-buttons {
+    display: flex;
+    flex-wrap: wrap; /* ✅ allows wrapping */
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+    padding: 0 10px;
+}
+.mini-buttons button {
+    flex: 1 1 140px; /* ✅ responsive sizing */
+    max-width: 200px;
+    height: 60px;
+    background: var(--primary);
+    border: none;
+    color: var(--secondary);
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 0 15px var(--primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.mini-buttons button:hover {
+    box-shadow: 0 0 35px var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ======================= */
+/*     ADD / EDIT PAGE     */
+/* ======================= */
+.Add-page-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 30px;
+    gap: 30px;
+}
+
+/* Left Panel: Flashcard list */
+.list-FlashCards {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Individual Flashcard */
+.flashcard {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.15);
+    transition: 0.3s;
+}
+.flashcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px var(--primary);
+}
+.flashcard h4 {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    font-size: 1.1rem;
+}
+.flashcard button {
+    background: var(--error);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.flashcard button:hover {
+    background: #ff6666;
+    box-shadow: 0 0 10px #ff4d4d;
+}
+
+/* Right Panel: Add Form */
+.Right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: sticky;
+    top: 20px;
+}
+
+/* Form Styling */
+.container-Form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.container-Form form {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+    transition: box-shadow 0.3s;
+}
+.container-Form form:hover {
+    box-shadow: 0 0 35px rgba(0, 255, 255, 0.4);
+}
+
+.container-Form h3 {
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary);
+    margin-bottom: 20px;
+}
+
+.container-Form label {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.container-Form input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.3);
+    color: var(--text);
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+.container-Form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 12px var(--primary);
+}
+.container-Form button {
+    width: 100%;
+    background: var(--primary);
+    border: none;
+    color: var(--secondary);
+    padding: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    box-shadow: 0 0 20px var(--primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.container-Form button:hover {
+    box-shadow: 0 0 35px var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ======================= */
+/*        ERROR MSGS       */
+/* ======================= */
+.error {
+    background: rgba(255,77,77,0.15);
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* ======================= */
+/*        RESPONSIVE       */
+/* ======================= */
+@media (max-width: 900px) {
+    .Add-page-layout {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 10px;
+    }
+
+    .list-FlashCards {
+        width: 100%;
+        max-height: none;
+        padding: 0;
+    }
+
+    .Right-panel {
+        width: 100%;
+        margin-top: 25px;
+        justify-content: center;
+        position: static;
+    }
+
+    .container-Form form {
+        max-width: 95%;
+    }
+
+    .Big-flashCard button {
+        width: 100%;
+        height: 220px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .Nav-Bar h1 {
+        font-size: 1.1rem;
+    }
+
+    .Big-flashCard button {
+        height: 180px;
+        font-size: 1rem;
+    }
+
+    .mini-buttons button {
+        flex: 1 1 100px;
+        height: 50px;
+        font-size: 0.8rem;
+    }
+
+    .Add-page-layout {
+        padding: 15px 8px;
+    }
+}
